@@ -1,0 +1,451 @@
+
+/* --------------------------------
+   General
+-------------------------------- */
+
+body {
+    background: #ffffff;
+    color: #111111;
+    font-family: Helvetica, Arial, sans-serif;
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 48px;
+}
+
+img {
+    width: 100%;
+    aspect-ratio: 1 / 1;
+    object-fit: cover;
+}
+
+a {
+    color: inherit;
+    text-decoration: none;
+}
+
+a:hover {
+    opacity: 0.65;
+}
+
+
+/* --------------------------------
+   Navigation
+-------------------------------- */
+
+.site-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px 0;
+    border-bottom: 1px solid #dddddd;
+}
+
+.site-name {
+    font-size: 20px;
+    font-weight: 600;
+}
+
+.main-nav {
+    display: flex;
+    gap: 32px;
+    font-size: 15px;
+}
+
+
+/* --------------------------------
+   Homepage
+-------------------------------- */
+
+.home-heading {
+    padding: 105px 0 70px;
+    border-bottom: 1px solid #dddddd;
+}
+
+.home-heading h1 {
+    font-size: 48px;
+    font-weight: 500;
+    margin: 0 0 18px;
+}
+
+.home-heading p {
+    font-size: 20px;
+    line-height: 1.7;
+    color: #555555;
+    max-width: 850px;
+}
+
+.work-section {
+    padding: 53px 0;
+    border-bottom: 1px solid #dddddd;
+}
+
+.work-section h2 {
+    font-size: 29px;
+    font-weight: 500;
+    margin-bottom: 32px;
+}
+
+.project-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 42px 32px;
+}
+
+.project-card img {
+    display: block;
+    width: 100%;
+    aspect-ratio: 1 / 1;
+    object-fit: cover;
+}
+
+.project-card h3 {
+    font-size: 21px;
+    font-weight: 500;
+    margin: 17px 0 8px;
+}
+
+.project-card p {
+    font-size: 16px;
+    line-height: 1.6;
+    color: #555555;
+    margin: 0;
+}
+
+
+/* --------------------------------
+   About
+-------------------------------- */
+
+.about-section {
+    padding: 53px 0;
+}
+
+.about-section h2 {
+    font-size: 29px;
+    font-weight: 500;
+}
+
+.about-section p {
+    max-width: 850px;
+    font-size: 17px;
+    line-height: 1.8;
+    color: #444444;
+}
+
+
+/* --------------------------------
+   Project Pages
+-------------------------------- */
+
+.project-page {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding-bottom: 105px;
+}
+
+.project-heading {
+    padding: 85px 0 53px;
+    border-bottom: 1px solid #dddddd;
+}
+
+.project-heading h1 {
+    font-size: 42px;
+    font-weight: 500;
+    margin: 0 0 16px;
+}
+
+.project-heading p {
+    font-size: 18px;
+    line-height: 1.7;
+    color: #555555;
+    max-width: 850px;
+}
+
+.project-section {
+    padding: 42px 0;
+    border-bottom: 1px solid #dddddd;
+}
+
+.project-section h2 {
+    font-size: 26px;
+    font-weight: 500;
+    margin: 0 0 22px;
+}
+
+.project-section p {
+    font-size: 16px;
+    line-height: 1.8;
+    color: #444444;
+    max-width: 950px;
+}
+
+.project-section img {
+    display: block;
+    max-width: 100%;
+    height: auto;
+    object-fit: contain;
+}
+
+.video-container {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    margin: 32px 0;
+}
+
+.video-container iframe {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    border: 0;
+}
+
+
+/* ------------------------------
+   CREATIVE WORK GALLERIES
+------------------------------ */
+
+.creative-gallery {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 24px 16px;
+    align-items: start;
+}
+
+.creative-gallery figure {
+    margin: 0;
+    min-width: 0;
+}
+
+.creative-gallery img {
+    display: block;
+    width: 95%;
+    height: auto;
+    aspect-ratio: auto;
+    object-fit: contain;
+}
+
+.creative-gallery figcaption {
+    margin-top: 8px;
+    color: #777777;
+    font-size: 11px;
+    line-height: 1.5;
+}
+
+.creative-description {
+    max-width: 850px;
+    margin: 0 0 24px;
+    color: #444444;
+    font-size: 15px;
+    line-height: 1.8;
+}
+
+.film-subsection {
+    margin-top: 45px;
+}
+
+.film-subsection .video-container {
+    width: 75%;
+    max-width: 780px;
+    margin: 26px auto;
+}
+
+@media (max-width: 650px) {
+    .creative-gallery {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 18px 12px;
+    }
+
+    .film-subsection .video-container {
+        width: 100%;
+    }
+}
+.creative-gallery {
+    row-gap: 10px;
+}
+.poster-image {
+    position: relative;
+    top: -130px;
+}
+.poster-image2 {
+    position: relative;
+    top: -160px;
+}
+
+
+/* Research page */
+
+.page-intro {
+    margin: 60px 0 45px;
+    max-width: 850px;
+}
+
+.page-intro h1 {
+    font-size: 32px;
+    font-weight: 500;
+    margin-bottom: 18px;
+}
+
+.page-intro p {
+    font-size: 16px;
+    line-height: 1.6;
+    color: #444;
+}
+
+.research-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 45px 30px;
+    margin-bottom: 80px;
+}
+
+.research-item {
+    display: block;
+    color: inherit;
+    text-decoration: none;
+}
+
+.research-item img {
+    width: 100%;
+    aspect-ratio: 4 / 3;
+    object-fit: cover;
+    display: block;
+    margin-bottom: 16px;
+}
+
+.research-item h2 {
+    font-size: 19px;
+    font-weight: 500;
+    line-height: 1.35;
+    margin: 0 0 8px;
+}
+
+.research-item p {
+    font-size: 14px;
+    color: #666;
+    margin: 0;
+    line-height: 1.5;
+}
+
+.research-item:hover h2 {
+    text-decoration: underline;
+    text-underline-offset: 4px;
+}
+
+@media (max-width: 650px) {
+    .research-grid {
+        grid-template-columns: 1fr;
+        gap: 35px;
+    }
+
+    .page-intro {
+        margin-top: 40px;
+    }
+}
+
+.research-item img.bypass-image {
+    object-fit: cover;
+    object-position: center top;
+}
+
+
+/* Individual research pages */
+
+.research-detail {
+    max-width: 900px;
+    margin: 60px auto 100px;
+}
+
+.research-detail-intro {
+    margin-bottom: 55px;
+}
+
+.research-detail-intro h1 {
+    font-size: 32px;
+    font-weight: 500;
+    line-height: 1.25;
+    margin: 0 0 12px;
+}
+
+.research-detail-meta {
+    color: #666;
+    font-size: 14px;
+    margin: 0 0 28px;
+}
+
+.research-detail-image {
+    display: block;
+    width: 100%;
+    max-height: 480px;
+    aspect-ratio: 16 / 9;
+    object-fit: cover;
+}
+
+.research-detail-section {
+    margin-bottom: 50px;
+}
+
+.research-detail-section h2 {
+    font-size: 21px;
+    font-weight: 500;
+    margin: 0 0 18px;
+}
+
+.research-detail-section p {
+    font-size: 15px;
+    line-height: 1.7;
+    color: #333;
+    margin: 0 0 18px;
+}
+
+.research-detail-links {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 12px;
+}
+
+.research-detail-links a {
+    color: #333;
+    font-size: 15px;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+}
+
+.research-detail-gallery {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 25px;
+}
+
+.research-detail-gallery figure {
+    margin: 0;
+}
+
+.research-detail-gallery img {
+    display: block;
+    width: 100%;
+    height: auto;
+}
+
+.research-detail-gallery figcaption {
+    color: #666;
+    font-size: 13px;
+    line-height: 1.5;
+    margin-top: 10px;
+}
+
+@media (max-width: 650px) {
+    .research-detail {
+        margin-top: 40px;
+    }
+
+    .research-detail-intro h1 {
+        font-size: 27px;
+    }
+
+    .research-detail-gallery {
+        grid-template-columns: 1fr;
+    }
+}

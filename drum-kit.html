@@ -1,0 +1,171 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FPGA Electronic Drum Kit — Claire Andreasen</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <header class="site-header">
+        <a class="site-name" href="index.html">Claire Andreasen</a>
+
+        <nav class="main-nav">
+            <a href="index.html#work">Projects</a>
+            <a href="index.html#about">About</a>
+        </nav>
+    </header>
+
+    <main class="project-page">
+
+        <a class="back-link" href="index.html">← Back to selected work</a>
+
+        <section class="project-heading">
+            <p class="project-category">Digital Systems / 2026</p>
+            <h1>FPGA Electronic Drum Kit</h1>
+
+            <p class="project-intro">
+                For our final project in ECE 350 (Digital Systems), we were
+                tasked with “doing something cool” with the 32-bit pipelined
+                processor we had developed in Verilog over the semester.
+                My partner, Andrew McKnight, and I both enjoy music, and
+                since I had recently started learning drums, we decided
+                to build an electronic drum kit using our processor.
+            </p>
+        </section>
+
+        <section class="project-section">
+            <h2>Overview</h2>
+
+            <p>
+                This project implemented a mini digital drum set using an
+                FPGA programmed in Verilog. Inspired by commercial electronic
+                drum kits, the system provided a compact alternative to
+                traditional acoustic drums. Each of the seven drum pads
+                contained a force-sensitive resistor (FSR) to detect hits
+                and send signals to the FPGA through voltage-divider circuits.
+                Our custom processor interpreted these inputs and triggered
+                sound playback using memory-mapped I/O. Drum samples were
+                stored in FPGA memory and played through pulse-width
+                modulation (PWM), which approximates the audio waveform
+                for each hit.
+            </p>
+        </section>
+
+        
+        <section class="project-section">
+            <h2>Demonstration</h2>
+                <div class="video-container">
+                    <iframe
+                        src="https://www.youtube.com/embed/hnhNM1l_HUE"
+                        title="FPGA Electronic Drum Kit Demonstration"
+                        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                        referrerpolicy="strict-origin-when-cross-origin"
+                        allowfullscreen>
+                    </iframe>
+                </div>
+
+
+        <section class="project-section">
+            <h2>Audio Processing</h2>
+
+            <p>
+                Our 32-bit pipelined processor used memory-mapped I/O to
+                continuously poll the FSR inputs and trigger the corresponding
+                drum samples. We edited drum samples sourced from YouTube
+                in Audacity, converting them to 24 kHz, 16-bit audio before
+                storing them in FPGA memory. A PWM serializer then converted
+                the samples into an audio signal sent through the FPGA's
+                audio jack.
+            </p>
+
+
+
+            <figure class="project-figure">
+                <img
+                    src="images/drum-kit/internalhardware.jpeg"
+                    alt="Internal hardware architecture implemented in Verilog"
+                >
+                <figcaption>Internal Hardware Architecture (Verilog)</figcaption>
+            </figure>
+        </section>
+
+        <section class="project-section">
+            <h2>Sensor Configuration and Construction</h2>
+
+            <p>
+                We adapted drum pad designs found online, modifying and
+                laser-cutting them in Adobe Illustrator. Each pad contained
+                an FSR connected to a voltage-divider circuit on a protoboard,
+                powered by the FPGA's 3.3 V supply. The resulting digital
+                signals were read through the FPGA's PMOD inputs.
+            </p>
+
+            <figure class="project-figure">
+                <img
+                    src="images/drum-kit/externalhardware.jpeg"
+                    alt="FSR Sensor Circuit and FPGA Connections"
+                >
+                <figcaption>FSR Sensor Circuit and FPGA Connections
+</figcaption>
+            </figure>
+
+            <figure class="project-figure">
+                <img
+                    src="images/drum-kit/lasercut.jpeg"
+                    alt="Laser-cut components for the drum pads"
+                >
+                <figcaption>Laser-Cut Drum Pad Components</figcaption>
+            </figure>
+
+            <!-- Add the FSR circuit image here once its filename is confirmed. -->
+
+        </section>
+
+        <section class="project-section">
+            <h2>My Contributions</h2>
+
+            <p>
+                I worked across the hardware components of the project,
+                including configuring and testing the FSR sensors, designing
+                the audio playback hardware (including the 16-bit PWM
+                serializer and audio wrapper), and soldering and assembling
+                the physical drum kit. We built on the 32-bit pipelined
+                processor I had developed earlier in the course, integrating
+                it with our sensor inputs and audio hardware. My partner
+                took the lead on the assembly programming and memory-mapped
+                I/O implementation and collaborated on integrating
+                and testing the complete system.
+            </p>
+        </section>
+
+        <section class="project-section report-section">
+            <h2>Full Technical Report</h2>
+
+            <p>
+                For a more detailed account of our design process,
+                implementation, and challenges, see the full technical report.
+            </p>
+
+            <a
+                class="report-link"
+                href="images/drum-kit/drum-kit-report.pdf"
+                target="_blank"
+                rel="noopener"
+            >
+                View Full Technical Report (PDF) →
+            </a>
+        </section>
+
+    </main>
+
+    <footer class="site-footer">
+        <p>Claire Andreasen</p>
+        <p>Portfolio · 2026</p>
+    </footer>
+
+</body>
+</html>

@@ -1,0 +1,120 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Experimental Instrument — Claire Andreasen</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <header class="site-header">
+        <a class="site-name" href="index.html">Claire Andreasen</a>
+
+        <nav class="main-nav">
+            <a href="index.html#work">Projects</a>
+            <a href="index.html#about">About</a>
+        </nav>
+    </header>
+
+    <main class="project-page">
+
+        <a class="back-link" href="index.html">← Back to selected work</a>
+
+        <section class="project-heading">
+            <p class="project-category">Creative Technology / 2026</p>
+            <h1>Experimental Instrument</h1>
+        </section>
+
+        <section class="project-section">
+            <h2>Concept</h2>
+
+            <p>
+                I've always been interested in impermanent forms of music
+                and art that change or decay over time. Artists like Andy
+                Goldsworthy create sculptures from leaves, ice, and stones
+                in natural environments, where they eventually decay.
+                Terje Isungset carves horns, percussion instruments, and
+                strings from ice, which melt as they are played, altering
+                their sound and pitch. The Vienna Vegetable Orchestra carves
+                instruments from fresh vegetables for each performance,
+                turning the leftovers into soup afterward.
+            </p>
+
+            <p>
+                I initially wanted to create an instrument using fruits,
+                vegetables, liquids, and other consumable materials connected
+                to capacitive sensors. As the materials were cut, squeezed,
+                or consumed, their capacitance would change, altering the
+                instrument's sound. In a sense, the instrument would gradually
+                consume itself as it was played. I eventually expanded my
+                experiments to other materials, including resistive rubbers,
+                conductive fabrics, and flexible resistors.
+            </p>
+
+            <p>
+                Ultimately, the project was an exploration of materials,
+                electronics, physical interaction, and sound.
+            </p>
+        </section>
+
+        <section class="project-section">
+            <h2>Demonstration</h2>
+
+            <div class="video-container">
+                <iframe
+                    src="https://www.youtube.com/embed/b9QBQyib5tE"
+                    title="Experimental Instrument Demonstration"
+                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                    referrerpolicy="strict-origin-when-cross-origin"
+                    allowfullscreen>
+                </iframe>
+            </div>
+        </section>
+
+        <section class="project-section">
+            <h2>Setup</h2>
+
+            <p>
+                I connected different materials, including potatoes, bananas,
+                carrots, oranges, vinegar, and saltwater, directly to the
+                capacitive touch inputs of an ESP32 Feather. The sensors
+                responded to even the slightest touch, but changes caused
+                by cutting or squeezing the materials were relatively small
+                compared to their baseline readings. I also had to balance
+                sensitivity to subtle interactions against unintended
+                triggers from incidental contact, which remained present
+                in the final demonstration.
+            </p>
+
+            <p>
+                To explore a wider range of inputs, I expanded the project
+                to include resistive sensors. For resistive sensing, I built
+                voltage-divider circuits powered by the Feather's 3.3 V
+                output, with voltage readings fed back into its analog
+                inputs. The conductive rubber and flexible bend sensor
+                were paired with 10 kΩ and 100 kΩ fixed resistors,
+                respectively.
+            </p>
+
+            <p>
+                Sensor readings were continuously sent from the ESP32 to
+                TouchDesigner over MQTT. I monitored the rate of change
+                in each reading and used threshold crossings to trigger
+                an oscillator, controlling parameters such as frequency
+                and amplitude. I adjusted sensor thresholds and sensitivity
+                through testing with different materials.
+            </p>
+        </section>
+
+    </main>
+
+    <footer class="site-footer">
+        <p>Claire Andreasen</p>
+        <p>Portfolio · 2026</p>
+    </footer>
+
+</body>
+</html>
