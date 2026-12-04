@@ -560,24 +560,75 @@ body {
         grid-template-columns: 1fr;
     }
 }
+/* Writing gallery */
 
-
-.sculpture-image {
-    position: relative;
-    top: -400;
+.writing-gallery .writing-duck {
+    grid-column: span 1;
 }
 
-.sculpture-image2 {
-    position: relative;
-    top: -400;
+.writing-gallery .writing-comic {
+    grid-column: span 2;
 }
 
-.sculpture-image3 {
-    position: relative;
-    top: -400;
+.writing-gallery .writing-duck img,
+.writing-gallery .writing-comic img {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: auto;
+    object-fit: contain;
 }
 
-.sculpture-image4 {
-    position: relative;
-    top: -400;
+.comic-pages {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+    align-items: start;
+}
+
+.comic-pages a {
+    display: block;
+    cursor: zoom-in;
+}
+
+.writing-duck a {
+    display: block;
+    cursor: zoom-in;
+}
+
+@media (max-width: 650px) {
+    .writing-gallery .writing-comic {
+        grid-column: span 2;
+    }
+}
+.writing-gallery .writing-comic {
+    grid-column: span 2;
+}
+
+.writing-comic a {
+    display: block;
+    overflow: hidden;
+    height: 220px;
+    cursor: pointer;
+}
+
+.writing-comic img {
+    display: block;
+    width: 100%;
+    height: auto;
+    transform: scale(0.5);
+    transform-origin: top left;
+}
+.angler-comic {
+    width: 50%;
+    margin: 0 auto 32px;
+}
+
+.angler-comic img {
+    display: block;
+    width: 100%;
+    height: auto;
+    max-height: none;
+    object-fit: contain;
+    margin-bottom: 24px;
 }
