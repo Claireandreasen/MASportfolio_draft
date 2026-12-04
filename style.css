@@ -10,6 +10,11 @@ body {
     max-width: 1400px;
     margin: 0 auto;
     padding: 48px;
+
+
+
+
+
 }
 
 img {
@@ -179,10 +184,12 @@ a:hover {
     max-width: 950px;
 }
 
+
 .project-section img {
     display: block;
     max-width: 100%;
     height: auto;
+    aspect-ratio: auto;
     object-fit: contain;
 }
 
@@ -448,4 +455,129 @@ a:hover {
     .research-detail-gallery {
         grid-template-columns: 1fr;
     }
+}
+/* Smaller technical diagrams */
+.project-figure-small img {
+    width: 100%;
+    max-width: 650px;
+    height: auto;
+    display: block;
+    margin: 0 auto;
+}
+
+.project-figure-small {
+    margin: 20px auto 30px;
+}
+
+body {
+    font-size: 17px;
+    line-height: 1.65;
+}
+
+.project-section p {
+    font-size: 17px;
+    line-height: 1.65;
+}
+
+.project-section h2 {
+    font-size: 23px;
+    margin-bottom: 12px;
+}
+
+.project-figure {
+    margin-top: 22px;
+    margin-bottom: 35px;
+}
+
+.project-figure figcaption {
+    font-size: 14px;
+    margin-top: 9px;
+}
+/* CPU page image layout */
+
+.cpu-page .project-section {
+    padding: 22px 0;
+}
+
+.cpu-page .project-section h2 {
+    margin-bottom: 10px;
+}
+
+.cpu-page .project-section p {
+    margin-bottom: 8px;
+}
+
+/* Main datapath */
+.cpu-page .cpu-datapath {
+    margin: 8px 0 12px;
+}
+
+.cpu-page .cpu-datapath img {
+    width: 100%;
+    max-width: 100%;
+    height: auto;
+}
+
+.cpu-page .cpu-datapath figcaption {
+    margin-top: 5px;
+}
+
+/* Smaller bypass and exception diagrams */
+.cpu-page .cpu-detail-figure {
+    margin: 8px 0 16px;
+}
+
+.cpu-page .cpu-detail-figure img {
+    width: 100%;
+    max-width: 550px;
+    height: auto;
+}
+
+.cpu-page .cpu-detail-figure figcaption {
+    margin-top: 5px;
+}
+/* Side-by-side CPU diagrams */
+.cpu-figure-pair {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 28px;
+    align-items: end;
+    max-width: 950px;
+    margin: 16px 0 12px;
+}
+
+.cpu-figure-pair .project-figure {
+    margin: 0;
+}
+
+.cpu-figure-pair img {
+    width: 100%;
+    height: auto;
+}
+
+@media (max-width: 650px) {
+    .cpu-figure-pair {
+        grid-template-columns: 1fr;
+    }
+}
+
+
+.sculpture-image {
+    position: relative;
+    top: -400;
+}
+
+.sculpture-image2 {
+    position: relative;
+    top: -400;
+}
+
+.sculpture-image3 {
+    position: relative;
+    top: -400;
+}
+
+.sculpture-image4 {
+    position: relative;
+    top: -400;
 }

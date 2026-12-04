@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>32-Bit Pipelined Processor — Claire Andreasen</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <header class="site-header">
+        <a class="site-name" href="engineering.html">Claire Andreasen</a>
+
+        <nav class="main-nav">
+            <a href="engineering.html">Projects</a>
+            <a href="index.html#about">About</a>
+        </nav>
+    </header>
+    <main class="project-page cpu-page"></main>
+
+    <main class="project-page cpu-page">
+        
+
+        <a class="back-link" href="engineering.html">← Back to selected work</a>
+
+        <section class="project-heading">
+            <p class="project-category">Digital Systems / 2026</p>
+            <h1>32-Bit Pipelined Processor</h1>
+
+            <p class="project-intro">
+                Over the semester in ECE 350 (Digital Systems), I designed a
+                five-stage, 32-bit pipelined processor in Verilog that runs a
+                MIPS-style instruction set. It built on the single-cycle
+                processor I made the year before in ECE 250, and I later used
+                it as the core of my FPGA electronic drum kit.
+            </p>
+        </section>
+
+        <section class="project-section">
+            <h2>Overview</h2>
+
+            <p>
+                The course only allowed structural Verilog, meaning everything
+                had to be built from gates, wires, and muxes. Behavioral
+                constructs like if statements, always blocks, and the + and *
+                operators were banned. I built the processor in four
+                checkpoints: the ALU, the register file, the
+                multiplier/divider, and then the full pipelined processor that
+                brought them together. The final design ran at 25 MHz on an
+                FPGA and supported arithmetic and logic operations,
+                multiplication and division, loads and stores, branches,
+                jumps, and exceptions.
+            </p>
+        </section>
+
+        <section class="project-section">
+            <h2>Starting Point: ECE 250</h2>
+
+            <p>
+                My first processor was a 16-bit, single-cycle CPU I built in
+                Logisim for ECE 250. It had its own register file, ALU,
+                control unit, and instruction and data memory, plus keyboard
+                input and a text display. Each instruction finished in a
+                single clock cycle. ECE 350 took the same ideas and made the
+                processor 32 bits, pipelined, and able to run on real hardware.
+            </p>
+
+            <figure class="project-figure">
+                <img
+                    src="images/eng/cpu250.png"
+                    alt="Single-cycle 16-bit processor built in Logisim"
+                >
+                <figcaption>ECE 250 Single-Cycle Processor (Logisim)</figcaption>
+            </figure>
+        </section>
+
+        <section class="project-section">
+            <h2>Pipelined Datapath</h2>
+
+            <p>
+                The processor is split into five stages: fetch, decode,
+                execute, memory, and writeback. Pipeline latches between the
+                stages update on the falling clock edge. The register file and
+                memory update on the rising edge. Branches and jumps are
+                resolved in execute, and a taken branch flushes the
+                instructions behind it. The PC stalls while the
+                multiplier/divider is running and on load-use hazards that
+                bypassing can't cover.
+            </p>
+
+            <figure class="project-figure">
+                <a href="images/eng/cpuee.jpeg" target="_blank" rel="noopener">
+                    <img
+                        src="images/eng/cpuee.jpeg"
+                        alt="Hand-drawn datapath of the five-stage pipelined processor"
+                    >
+                </a>
+                <figcaption>Full Pipelined Datapath, hand-drawn (click to enlarge)</figcaption>
+            </figure>
+        </section>
+
+        <section class="project-section">
+            <h2>Bypassing and Exceptions</h2>
+
+            <p>
+                To avoid unnecessary stalls, I added bypass muxes on both ALU
+                inputs. They forward register values from the X/M and M/W
+                stages before those values are written back. Separate bypass
+                paths cover store data going to memory and the status register
+                used by bex. Overflow on add, addi, sub, and mul, and errors
+                on div, each write an exception code (1–5) to the status
+                register ($r30). I handled this in writeback with a chain of
+                muxes. Each one replaces the result with its code when its
+                overflow flag is set, and a final mux handles setx.
+            </p>
+
+<div class="cpu-figure-pair">
+    <figure class="project-figure">
+        <img
+            src="images/eng/alubypass.png"
+            alt="Hand-drawn bypass muxes for ALU inputs, memory data, and status register"
+        >
+        <figcaption>ALU, Memory, and Status Register Bypassing (hand-drawn)</figcaption>
+    </figure>
+
+    <figure class="project-figure">
+        <img
+            src="images/eng/exc_muxes.png"
+            alt="Hand-drawn chain of muxes selecting exception codes in writeback"
+        >
+        <figcaption>Exception Mux Chain (hand-drawn)</figcaption>
+    </figure>
+</div>
+        </section>
+
+        <section class="project-section report-section">
+            <h2>Final Project</h2>
+
+            <p>
+                For our final project, my partner and I added memory-mapped
+                I/O to this processor and used it to run an electronic
+                drum kit.
+            </p>
+
+            <a class="report-link" href="drum-kit.html">
+                View FPGA Electronic Drum Kit →
+            </a>
+        </section>
+
+    </main>
+
+    <footer class="site-footer">
+        <p>Claire Andreasen</p>
+        <p>Portfolio · 2026</p>
+    </footer>
+
+</body>
+</html>
